@@ -1,0 +1,42 @@
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "ma.emsi.banking.grpc";
+option java_outer_classname = "BankingProto";
+
+package banking;
+
+// TP18 - service bancaire gRPC
+service CompteService {
+  rpc GetAllComptes (Empty) returns (CompteList);
+  rpc GetCompte (CompteId) returns (CompteReply);
+  rpc AddCompte (CompteRequest) returns (CompteReply);
+  rpc TotalSolde (Empty) returns (TotalReply);
+}
+
+message Empty {}
+
+message CompteId {
+  int64 id = 1;
+}
+
+message CompteRequest {
+  double solde = 1;
+  string type = 2;
+}
+
+message CompteReply {
+  int64 id = 1;
+  double solde = 2;
+  string type = 3;
+  string dateCreation = 4;
+}
+
+message CompteList {
+  repeated CompteReply comptes = 1;
+}
+
+message TotalReply {
+  double total = 1;
+  int32 nombre = 2;
+}
